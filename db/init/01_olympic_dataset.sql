@@ -1,4 +1,3 @@
--- Runs once, on the first start of the mysql container (empty data volume).
 CREATE DATABASE IF NOT EXISTS olympic_dataset;
 
 CREATE TABLE IF NOT EXISTS olympic_dataset.athlete_event_results (

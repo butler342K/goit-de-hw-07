@@ -97,7 +97,7 @@ services:
     volumes:
       - mysql-db-volume:/var/lib/mysql
       - ./db/init:/docker-entrypoint-initdb.d:ro
-      - ./db/athlete_event_results.csv:/var/lib/mysql-files/athlete_event_results.csv:ro
+      - ./db/athlete_event_results.csv:/csv/athlete_event_results.csv:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
       interval: 5s

@@ -1,6 +1,6 @@
 import random
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from airflow import DAG
 from airflow.operators.python import BranchPythonOperator, PythonOperator
@@ -16,7 +16,7 @@ schema = "viper"
 table = f"{schema}.medal_counts"
 
 # Затримка перед сенсором, сек. Якщо поставити > 30 (наприклад, 35), сенсор впаде.
-delay_seconds = 10
+delay_seconds = 15
 
 medals = ["Bronze", "Silver", "Gold"]
 
@@ -42,13 +42,13 @@ def generate_delay():
 
 default_args = {
     "owner": "airflow",
-    "start_date": datetime(2024, 8, 4, 0, 0),
+    "start_date": datetime(2026, 11, 14, 0, 0),
 }
 
 with DAG(
         "viper_medal_counts",
         default_args=default_args,
-        schedule_interval=None,
+        schedule_interval='*/2 * * * *',
         catchup=False,
         tags=["viper"],
 ) as dag:
